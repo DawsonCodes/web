@@ -43,6 +43,7 @@
   /* Border color for some focused elements */
   --ph-focus-color: #88b6ff;
   --ph-focus-color-rgb: 134, 182, 255;
+  --ph-control-border-color: #8295a3;
 
   /* Base theme colors, reused throughout this file */
   --theme-text: #d2dde1;
@@ -73,6 +74,8 @@
 [data-bs-theme="dark"] {
   --bs-dark: rgb(194, 189, 181);
   --bs-dark-rgb: 194, 189, 181;
+  --bs-secondary-color: #c5cfd6;
+  --bs-secondary-color-rgb: 197, 207, 214;
   --bs-secondary-bg: rgb(32, 35, 36);
   --bs-secondary-bg-rgb: 32, 35, 36;
   --bs-tertiary-bg: rgb(var(--bs-tertiary-bg-rgb));
@@ -126,7 +129,7 @@ a {
 }
 a:hover,
 a:active {
-  color: #60a6cc;
+  color: #afd2e7;
   text-decoration: underline;
 }
 
@@ -318,6 +321,22 @@ Set the color to White or Black (for better contrast), depending on the backgrou
   background-color: transparent;
 }
 
+.app-main :where(.form-control, .form-select, .form-check-input) {
+  --bs-border-color: var(--ph-control-border-color);
+}
+.app-main :where(.form-check-input):is(:checked, :indeterminate) {
+  border-color: var(--ph-control-border-color);
+}
+.app-main :where(.btn-primary, .btn-secondary, .btn-success, .btn-danger) {
+  --bs-btn-border-color: var(--ph-control-border-color);
+  --bs-btn-hover-border-color: var(--ph-control-border-color);
+  --bs-btn-active-border-color: var(--ph-control-border-color);
+}
+.app-main :is(a[href], .btn, .form-control, .form-select, .form-check-input):focus-visible {
+  outline: 2px solid var(--ph-focus-color);
+  outline-offset: 2px;
+}
+
 .graphs-grid {
   background-color: rgba(255, 255, 255, 0.1);
 }
@@ -354,12 +373,12 @@ pre {
 .text-red {
   color: #f65 !important;
 }
+.app-sidebar .text-red {
+  color: #fa9 !important;
+}
 .text-vivid-blue,
 .log-blue {
   color: #39f !important;
-}
-.text-muted {
-  color: #808890;
 }
 .log-red,
 .text-danger {
@@ -382,16 +401,12 @@ pre {
 }
 
 .help-block {
-  color: #999;
+  color: var(--bs-secondary-color);
 }
 
 .warning-count {
   color: #000;
   background: #f94;
-}
-
-.sidebar .svg-inline--fa.text-red {
-  color: #c00 !important;
 }
 
 .btn-default {
@@ -568,17 +583,6 @@ input[type="password"]::-webkit-caps-lock-indicator {
 
 .app-header li.user-header {
   background-color: var(--ph-main-dimmed);
-}
-
-.form-control::-moz-placeholder {
-  color: #9ab;
-}
-.form-control::placeholder {
-  color: #9ab;
-}
-.form-control:focus::placeholder,
-.form-control:focus::-webkit-input-placeholder {
-  color: transparent;
 }
 
 /* Small box and alert colors */
